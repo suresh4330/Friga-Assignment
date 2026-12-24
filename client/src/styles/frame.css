@@ -1,0 +1,369 @@
+/* The top bar, the tab bar on phones, and the page itself */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+.top-bar > a {
+  display: flex;
+}
+
+.top-bar nav {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  margin-left: 12px;
+}
+
+.top-bar nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  transition: background var(--quick);
+}
+
+.top-bar nav a:hover {
+  background: var(--hover);
+}
+
+.top-bar nav a.active {
+  background: var(--sunken);
+  color: var(--ink);
+}
+
+.top-bar nav .icon,
+.open-incident .icon {
+  display: none;
+}
+
+.tab-bar {
+  display: none;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 0 32px 64px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 24px 0 22px;
+}
+
+.page-header > :first-child {
+  display: grid;
+  gap: 10px;
+  flex: 1 1 300px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-actions .input {
+  height: 36px;
+}
+
+.page-actions .field {
+  width: 200px;
+}
+
+.page-actions .filter-box {
+  width: 264px;
+}
+
+.crumbs {
+  color: var(--ink-quiet);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.crumbs span {
+  margin: 0 4px;
+}
+
+.crumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.why-locked {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: right;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  margin-bottom: 10px;
+}
+
+/* A wide column with a narrow one beside it */
+.with-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 344px;
+  gap: 28px 24px;
+  align-items: start;
+}
+
+.side-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+/* Small boxes that open from a button */
+.popup-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.popup {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  top: calc(100% + 8px);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgb(21 32 43 / 0.06), 0 8px 20px -6px rgb(21 32 43 / 0.16);
+  animation: fade-in var(--quick);
+}
+
+.account-button {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.account-menu {
+  width: 232px;
+  padding: 6px;
+}
+
+.account-details {
+  padding: 8px 10px 10px;
+  overflow-wrap: anywhere;
+}
+
+.account-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.account-menu button:hover {
+  background: var(--sunken);
+}
+
+.toast-area {
+  position: fixed;
+  z-index: 30;
+  inset: 8px 16px auto;
+  display: flex;
+  justify-content: center;
+  padding-left: 180px; /* clear of the navigation */
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 16px 8px 13px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  box-shadow: 0 10px 24px -10px rgb(21 32 43 / 0.5);
+  animation: rise-in 0.2s ease-out;
+}
+
+.toast .icon {
+  color: #8fd6b2;
+}
+
+@media (max-width: 1040px) {
+  .with-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toast-area {
+    top: 64px;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .top-bar nav a {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .top-bar {
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .top-bar nav {
+    display: none;
+  }
+
+  .top-bar > a {
+    margin-right: auto;
+    padding: 10px 0;
+  }
+
+  .open-incident {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .open-incident .icon {
+    display: block;
+  }
+
+  .account-button {
+    margin-right: -6px;
+    padding: 6px;
+  }
+
+  .tab-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .tab-bar a {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    height: 58px;
+    color: var(--ink-quiet);
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+
+  .tab-bar a.active {
+    color: var(--ink);
+    box-shadow: inset 0 2px 0 var(--ink);
+  }
+
+  .tab-bar .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tab-bar .count {
+    position: absolute;
+    left: calc(50% + 5px);
+    top: 5px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .page {
+    padding: 0 16px 32px;
+  }
+
+  .page-header {
+    gap: 14px;
+    padding: 18px 0 16px;
+  }
+
+  .page-header > * {
+    flex: 1 0 100%;
+  }
+
+  .page-actions .input {
+    height: 44px;
+  }
+
+  .page-actions .field {
+    flex: 1;
+    width: auto;
+  }
+
+  .page-actions .filter-box {
+    width: 100%;
+  }
+
+  .why-locked {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}

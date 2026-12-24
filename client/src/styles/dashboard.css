@@ -1,0 +1,200 @@
+/* The dashboard */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.dashboard .card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 22px 24px;
+}
+
+.dashboard .legend {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.figure {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.figure small {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+/* Time to fix */
+.fix-chart {
+  position: relative;
+  margin-top: 18px;
+}
+
+.fix-chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.fix-chart text {
+  fill: var(--ink-soft);
+  font-size: 12px;
+}
+
+.chart-line line {
+  stroke: #e6ebf0;
+}
+
+.chart-line text,
+.fix-chart .quiet-label {
+  fill: var(--ink-quiet);
+}
+
+.chart-bar {
+  outline-offset: -2px;
+}
+
+.chart-bar text {
+  text-anchor: middle;
+}
+
+.chart-bar rect {
+  transition: opacity var(--quick);
+}
+
+.chart-hit-area {
+  fill: transparent;
+}
+
+.chart-bar-dim rect {
+  opacity: 0.45;
+}
+
+.bar-severity-1 {
+  fill: var(--red);
+}
+
+/* The two pale colours get a darker edge, so the bars stand out from the white card */
+.bar-severity-2 {
+  fill: var(--amber);
+  stroke: #b9760f;
+}
+
+.bar-severity-3 {
+  fill: var(--grey);
+  stroke: #8493a3;
+}
+
+.chart-average line {
+  stroke: var(--ink-quiet);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.chart-average text {
+  font-weight: 500;
+  text-anchor: end;
+  /* A white edge keeps the word readable on top of a bar */
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 3px;
+}
+
+.chart-average {
+  pointer-events: none;
+}
+
+.chart-tip {
+  position: absolute;
+  z-index: 5;
+  left: clamp(90px, var(--at), calc(100% - 90px));
+  display: grid;
+  width: max-content;
+  max-width: 200px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  line-height: 18px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: fade-in var(--quick);
+}
+
+/* Where the cause was in the ranking */
+.cause-ranks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 14px 4px;
+  margin-top: 22px;
+}
+
+.cause-ranks a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 12px 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  transition: background var(--quick);
+}
+
+.cause-ranks a:hover {
+  background: var(--sunken);
+}
+
+.cause-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--blue-ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cause-rank-top {
+  background: var(--blue);
+  color: #fff;
+}
+
+.cause-rank-none {
+  border-color: var(--field-line);
+  border-style: dashed;
+  color: var(--ink-quiet);
+}
+
+.cause-rank-small {
+  width: 24px;
+  height: 24px;
+  border-width: 1.5px;
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard .card {
+    padding: 18px 16px;
+  }
+
+  .wide-only {
+    display: none;
+  }
+}

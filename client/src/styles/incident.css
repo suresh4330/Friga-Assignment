@@ -1,0 +1,638 @@
+/* The incident page */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  color: var(--ink-soft);
+}
+
+.facts strong,
+.facts a {
+  color: var(--ink);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.facts strong.running {
+  color: var(--red-ink);
+}
+
+.facts a:hover {
+  color: var(--blue-ink);
+}
+
+.lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.lead .button {
+  margin-left: 4px;
+}
+
+.incident-actions .page-actions {
+  justify-content: flex-end;
+}
+
+.incident-actions .why-locked .icon {
+  display: none;
+}
+
+.action-error {
+  color: var(--red-ink);
+  font-size: 13px;
+  text-align: right;
+}
+
+.summary-popup {
+  width: 400px;
+  padding: 14px 16px 16px;
+}
+
+.summary-popup .with-icon {
+  font-weight: 500;
+}
+
+.summary-copied {
+  color: var(--green-ink);
+}
+
+.summary-text {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--sunken);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 19px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Three layouts. Wide: the timeline runs across the top. */
+.incident-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 344px;
+  gap: 26px 24px;
+  align-items: start;
+}
+
+.incident-timeline {
+  grid-column: 1 / -1;
+}
+
+.incident-main,
+.incident-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.incident-side {
+  gap: 28px;
+}
+
+/* Medium: the timeline stands upright at the top of the side column. */
+@media (max-width: 1249px) {
+  .incident-layout {
+    grid-template-rows: auto 1fr;
+  }
+
+  .incident-timeline {
+    grid-column: 2;
+  }
+
+  .incident-main {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .incident-side {
+    grid-column: 2;
+  }
+}
+
+/* Narrow: one column, with the answer first and then the story. */
+@media (max-width: 900px) {
+  .incident-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .incident-main {
+    display: contents;
+  }
+
+  .suspects-top {
+    order: 1;
+  }
+
+  .incident-timeline {
+    order: 2;
+  }
+
+  .suspects-others {
+    order: 3;
+  }
+
+  .incident-side {
+    order: 4;
+  }
+}
+
+/* The big card */
+.top-suspect {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'main score' 'main view' 'reasons reasons';
+  column-gap: 24px;
+  padding: 20px 22px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  scroll-margin-top: 76px;
+}
+
+.top-suspect + .top-suspect {
+  margin-top: 14px;
+}
+
+.top-suspect-first {
+  border: 1.5px solid var(--blue);
+  box-shadow: 0 0 0 4px var(--blue-pale);
+}
+
+.top-suspect-cause {
+  border: 1.5px solid var(--green);
+  box-shadow: 0 0 0 4px var(--green-pale);
+}
+
+.top-suspect-main {
+  grid-area: main;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  min-width: 0;
+}
+
+.top-suspect-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.top-suspect-first .top-suspect-tag {
+  color: var(--blue-ink);
+}
+
+.top-suspect-cause .top-suspect-tag {
+  color: var(--green-ink);
+}
+
+.top-suspect h3 {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  overflow-wrap: anywhere;
+}
+
+.top-suspect-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.big-score {
+  grid-area: score;
+  font-size: 44px;
+  line-height: 42px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-align: right;
+}
+
+.view-change {
+  grid-area: view;
+  align-self: start;
+  justify-self: end;
+  margin-top: 12px;
+}
+
+.reasons {
+  grid-area: reasons;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 22px;
+}
+
+.reasons dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.reasons dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.reason-bar {
+  display: block;
+  grid-column: 1 / -1;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+
+.reason-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--blue);
+}
+
+/* The other suspects */
+.suspects-others {
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 76px;
+}
+
+.others-title {
+  display: none;
+}
+
+.suspect-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 476px 34px;
+  gap: 0 18px;
+  align-items: center;
+  padding: 16px 22px;
+  scroll-margin-top: 76px;
+}
+
+.suspect-row + .suspect-row {
+  border-top: 1px solid var(--line);
+}
+
+.suspect-row:first-child {
+  border-radius: 11px 11px 0 0;
+}
+
+.suspect-row:last-child {
+  border-radius: 0 0 11px 11px;
+}
+
+.suspect-row:only-child {
+  border-radius: 11px;
+}
+
+.suspect-row-cause {
+  background: var(--green-pale);
+}
+
+.suspect-row h3 a:hover {
+  color: var(--blue-ink);
+  text-decoration: underline;
+}
+
+.suspect-row-reasons {
+  display: grid;
+  grid-template-columns: 5fr 6fr 7fr;
+  gap: 18px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.suspect-row-reasons li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 6px;
+  align-content: end;
+}
+
+.suspect-row-score {
+  font-size: 22px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Below the timeline's cut-over there is less room, so the reasons move under the title */
+@media (max-width: 1249px) {
+  .suspect-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+
+  .suspect-row-reasons {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Where they sit */
+.service-levels {
+  padding: 20px;
+}
+
+.service-levels > li + li::before {
+  content: 'depends on';
+  display: block;
+  height: 26px;
+  margin-left: 24px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-quiet);
+  font-size: 12px;
+  line-height: 26px;
+}
+
+.service-level-many {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.service-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  font-weight: 500;
+  transition: border-color var(--quick);
+}
+
+.service-node:hover {
+  border-color: var(--ink-quiet);
+}
+
+.service-node small {
+  color: var(--ink-quiet);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.service-node-broken {
+  border-color: var(--red);
+  background: var(--red-pale);
+  color: var(--red-ink);
+}
+
+.service-node-home {
+  background: var(--sunken);
+}
+
+.service-node-idle {
+  border-style: dashed;
+  color: var(--ink-quiet);
+  font-weight: 400;
+}
+
+.service-node-ranks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.service-levels + p {
+  margin-top: 10px;
+}
+
+/* Notes */
+.notes {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+}
+
+.notes ul:empty {
+  display: none;
+}
+
+.notes form {
+  display: grid;
+  gap: 6px;
+}
+
+.note-form {
+  display: flex;
+  gap: 8px;
+}
+
+.note-form .button {
+  height: 40px;
+}
+
+.note {
+  display: flex;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.note > div {
+  min-width: 0;
+}
+
+.note + .note {
+  margin-top: 18px;
+}
+
+.note p {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .facts {
+    gap: 8px 16px;
+  }
+
+  .others-title {
+    display: flex;
+    margin-bottom: -4px;
+  }
+
+  .top-suspect {
+    grid-template-areas: 'main score' 'reasons reasons' 'view view';
+    column-gap: 16px;
+    padding: 16px 16px 18px;
+  }
+
+  .top-suspect h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .big-score {
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  .view-change {
+    justify-self: stretch;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .reasons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .reasons > div {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+
+  .reasons dt {
+    line-height: 22px;
+  }
+
+  .reasons dd {
+    margin-top: 0;
+  }
+
+  .reasons .reason-bar {
+    margin-top: 5px;
+  }
+
+  .suspect-row {
+    gap: 6px 12px;
+    padding: 14px 16px;
+  }
+
+  .suspect-row-reasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .suspect-row-reasons li {
+    display: block;
+  }
+
+  .suspect-row-reasons .reason-bar {
+    display: none;
+  }
+
+  .note-form .button {
+    height: 44px;
+  }
+
+  /* While the incident is open, its buttons sit at the bottom of the screen instead of the tab bar */
+  .incident-actions-live {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .app:has(.incident-actions-live) .tab-bar {
+    display: none;
+  }
+
+  .app:has(.incident-actions-live) .page {
+    padding-bottom: 100px;
+  }
+
+  .incident-actions-live .page-actions {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
+  .incident-actions-live .button-primary {
+    flex: 1;
+  }
+
+  .incident-actions-live .copy-button {
+    width: 44px;
+    padding: 0;
+  }
+
+  .incident-actions-live .copy-button span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  /* No room for a locked button here, so show only the reason */
+  .incident-actions-live:has(.why-locked) .button-primary {
+    display: none;
+  }
+
+  .incident-actions-live:has(.why-locked) .page-actions {
+    flex: none;
+  }
+
+  .incident-actions-live .why-locked {
+    flex: 1;
+    margin: 0;
+  }
+
+  .incident-actions-live .why-locked .icon {
+    display: block;
+  }
+
+  .action-error {
+    flex: 1 0 100%;
+    text-align: left;
+  }
+
+  .action-error:empty {
+    display: none;
+  }
+
+  .incident-actions .page-actions {
+    justify-content: flex-start;
+  }
+
+  .summary-popup {
+    right: auto;
+    left: 0;
+    width: calc(100vw - 32px);
+  }
+
+  .incident-actions-live .summary-popup {
+    top: auto;
+    bottom: calc(100% + 18px);
+  }
+}

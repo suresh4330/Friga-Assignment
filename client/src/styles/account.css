@@ -1,0 +1,71 @@
+/* Sign in and register */
+.account-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  min-height: 100dvh;
+  background: var(--card);
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 40px;
+}
+
+.account-box {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  padding: 40px 0;
+}
+
+.account-box h1 {
+  font-size: 26px;
+  line-height: 32px;
+}
+
+.account-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  overflow: hidden;
+  padding-left: 64px;
+  border-left: 1px solid var(--line);
+  background: var(--page);
+}
+
+.account-art p {
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.account-art .timeline {
+  width: 360px;
+  box-shadow: 0 30px 60px -34px rgb(21 32 43 / 0.28);
+}
+
+/* Sideways, the picture runs off the edge of the screen on purpose */
+@media (min-width: 1250px) {
+  .account-art .timeline {
+    width: 960px;
+  }
+}
+
+@media (max-width: 900px) {
+  .account-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-art {
+    display: none;
+  }
+
+  .account-form {
+    padding: 20px;
+  }
+}

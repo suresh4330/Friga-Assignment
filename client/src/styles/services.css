@@ -1,0 +1,195 @@
+/* The service map, the service table and the service page */
+.map-scroll {
+  overflow-x: auto;
+}
+
+.service-map {
+  position: relative;
+  margin: 0 auto;
+}
+
+.service-map svg {
+  position: absolute;
+  fill: none;
+  stroke: #bfc9d3;
+  stroke-width: 1.5;
+}
+
+.service-map g {
+  transition: stroke var(--quick);
+}
+
+.map-line-active {
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+}
+
+.map-line-dim {
+  stroke: #dce2e8;
+}
+
+.service-map li {
+  position: absolute;
+}
+
+.map-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: #fff;
+  transition: border-color var(--quick), background var(--quick);
+}
+
+.map-box > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+
+.map-box strong {
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.map-box small {
+  white-space: nowrap;
+  color: var(--ink-quiet);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.map-box .changed-recently {
+  color: var(--blue-ink);
+}
+
+.map-box-broken {
+  border-color: var(--red);
+  background: var(--red-pale);
+}
+
+.map-box-broken strong {
+  color: var(--red-ink);
+}
+
+.map-box:hover {
+  border-color: var(--ink-soft);
+}
+
+.map-box-dim {
+  border-color: var(--line);
+  background: var(--page);
+}
+
+.map-box-dim strong,
+.map-box-dim small,
+.map-box-dim .changed-recently {
+  color: var(--ink-quiet);
+}
+
+.map-scroll + .legend {
+  margin: 14px 2px 0;
+}
+
+/* The table */
+.service-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.service-table th,
+.service-table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.service-table thead th {
+  padding-bottom: 10px;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.service-table tbody tr {
+  transition: background var(--quick);
+}
+
+.service-table tbody tr:nth-child(odd) {
+  background: #f9fafc;
+}
+
+.service-table tbody tr:hover {
+  background: var(--sunken);
+}
+
+.service-table tr > :first-child {
+  width: 27%;
+  padding-left: 20px;
+}
+
+.service-table td:last-child {
+  white-space: nowrap;
+}
+
+.service-table tbody th > * {
+  display: block;
+}
+
+.service-table tbody th a {
+  font-weight: 500;
+}
+
+.service-table a:hover {
+  text-decoration: underline;
+}
+
+.service-table tbody tr:last-child > :first-child {
+  border-radius: 0 0 0 11px;
+}
+
+.service-table tbody tr:last-child > :last-child {
+  border-radius: 0 0 11px 0;
+}
+
+/* The service page */
+.activity-day {
+  padding: 8px 0;
+}
+
+.activity-day h3 {
+  padding: 6px 16px 4px;
+}
+
+.owners {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1040px) {
+  .service-table :is(th, td):is(:nth-child(4), :nth-child(5)) {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .service-table :is(th, td):is(:nth-child(2), :nth-child(3)) {
+    display: none;
+  }
+
+  .service-table tr > :first-child {
+    width: auto;
+    padding-left: 16px;
+  }
+}
+
+.activity-limit {
+  margin-top: 10px;
+}

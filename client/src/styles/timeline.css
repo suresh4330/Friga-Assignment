@@ -1,0 +1,327 @@
+/* One list, two directions: upright by default, left to right when there is room.
+   Each stop has a title, a rail with a dot, and a time. `--line` is the colour of the rail after the dot,
+   `--line-before` the colour before it. `--place` and `--stops` come from Timeline.jsx. */
+.timeline {
+  overflow: hidden;
+  padding: 6px 0;
+}
+
+.stop {
+  --line: var(--red);
+  --line-before: var(--line);
+  --dot: var(--red);
+}
+
+.stop-suspect,
+.stop-first,
+.stop-cause {
+  --line: var(--blue);
+  --dot: var(--blue);
+}
+
+.stop-cause {
+  --dot: var(--green);
+}
+
+.stop-first {
+  background: var(--blue-pale);
+}
+
+.stop-cause {
+  background: var(--green-pale);
+}
+
+.stop-started,
+.stop-past,
+.stop-now {
+  background: var(--red-pale);
+}
+
+.stop-now {
+  --line-before: var(--red);
+  --line: var(--line-strong);
+}
+
+.stop-ahead {
+  --line: var(--line-strong);
+  --dot: var(--line-strong);
+}
+
+.stop-resolved {
+  --dot: var(--green);
+}
+
+.stop-box {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 0 14px;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 16px;
+}
+
+a.stop-box {
+  outline-offset: -3px;
+}
+
+.stop-title {
+  grid-column: 2;
+  display: grid;
+  padding: 8px 0;
+  font-weight: 500;
+}
+
+.stop-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.stop-tag {
+  color: var(--blue-ink);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.stop-cause .stop-tag {
+  color: var(--green-ink);
+}
+
+.stop-first .stop-name,
+.stop-cause .stop-name {
+  font-weight: 600;
+}
+
+.stop-started .stop-title,
+.stop-now .stop-title {
+  color: var(--red-ink);
+  font-weight: 600;
+}
+
+.stop-ahead .stop-title {
+  color: var(--ink-quiet);
+}
+
+.stop-resolved .stop-title {
+  color: var(--green-ink);
+  font-weight: 600;
+}
+
+.stop-time {
+  display: grid;
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The rail: ::before runs up to the dot, ::after runs on from it */
+.stop-rail {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+}
+
+.stop-rail::before,
+.stop-rail::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  justify-self: stretch;
+  width: 4px;
+  height: 50%;
+}
+
+.stop-rail::before {
+  top: 0;
+  background: var(--line-before);
+}
+
+.stop-rail::after {
+  bottom: 0;
+  background: var(--line);
+  transform-origin: top;
+}
+
+.stop:first-child .stop-rail::before,
+.stop:last-child .stop-rail::after {
+  display: none;
+}
+
+.stop-dot {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--dot);
+  border-radius: 12px;
+  background: #fff;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  transition: box-shadow var(--quick);
+}
+
+.stop-dot-number {
+  width: auto;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border-width: 2px;
+  color: var(--blue-ink);
+}
+
+.stop-first .stop-dot,
+.stop-cause .stop-dot,
+.stop-started .stop-dot,
+.stop-now .stop-dot,
+.stop-resolved .stop-dot {
+  background: var(--dot);
+  color: #fff;
+}
+
+.stop-cause .stop-dot,
+.stop-resolved .stop-dot {
+  min-width: 20px;
+  height: 20px;
+  border-width: 0;
+}
+
+.stop-cause .stop-dot-number {
+  min-width: 24px;
+  height: 24px;
+}
+
+.stop-dot .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.2;
+}
+
+.stop-now .stop-dot {
+  box-shadow: 0 0 0 5px rgb(214 54 31 / 0.2);
+}
+
+a.stop-box:hover .stop-dot {
+  box-shadow: 0 0 0 4px var(--blue-mid);
+}
+
+/* The line draws itself once, one stop after the other, in 0.9 seconds altogether.
+   Both directions share one animation, so resizing the window doesn't start it again. */
+.stop-rail::after {
+  --hidden: scaleY(0);
+  animation: draw 0.2s linear backwards;
+}
+
+.stop-dot {
+  animation: fade-in 0.2s ease-out backwards;
+}
+
+.stop-dot,
+.stop-rail::after {
+  animation-delay: calc(var(--place) * 0.7s / var(--stops));
+}
+
+@keyframes draw {
+  from {
+    transform: var(--hidden);
+  }
+}
+
+@media (min-width: 1250px) {
+  .timeline {
+    display: flex;
+    padding: 0;
+  }
+
+  .stop {
+    flex: 1 1 0;
+    min-width: 104px;
+  }
+
+  .stop-suspect,
+  .stop-first,
+  .stop-cause {
+    flex-grow: 1.5;
+    min-width: 140px;
+  }
+
+  .stop:first-child {
+    flex-basis: 12px;
+  }
+
+  .stop-box {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(80px, 1fr) 24px auto;
+    height: 100%;
+    padding: 14px 4px 18px 16px;
+  }
+
+  .stop:first-child .stop-box {
+    padding-left: 28px;
+  }
+
+  .stop-title {
+    grid-column: 1;
+    align-self: end;
+    padding: 0 0 12px;
+  }
+
+  .stop-suspect .stop-title,
+  .stop-first .stop-title,
+  .stop-cause .stop-title {
+    padding-right: 10px;
+  }
+
+  .stop-first .stop-name,
+  .stop-cause .stop-name {
+    -webkit-line-clamp: 3;
+  }
+
+  .stop-rail {
+    grid-row: 2;
+    margin: 0 -4px 0 -16px;
+    padding-left: 16px;
+    justify-items: start;
+  }
+
+  .stop-rail::before,
+  .stop-rail::after {
+    top: 10px;
+    bottom: auto;
+    height: 4px;
+  }
+
+  .stop-rail::before {
+    left: 0;
+    width: 23px;
+  }
+
+  .stop-rail::after {
+    left: 23px;
+    right: 0;
+    width: auto;
+    transform-origin: left;
+    --hidden: scaleX(0);
+  }
+
+  .stop-time {
+    min-height: 48px;
+    padding-top: 10px;
+    text-align: left;
+  }
+
+  .stop-time > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

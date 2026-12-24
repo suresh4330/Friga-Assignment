@@ -1,0 +1,95 @@
+/* The changes list */
+.change-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 100px 84px 44px 32px;
+  gap: 0 18px;
+  align-items: center;
+  padding: 12px 14px 12px 18px;
+}
+
+.change-row-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.change-row-main p {
+  flex: 1 0 100%;
+}
+
+.change-row time {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.change-row-lines {
+  color: var(--ink-soft);
+}
+
+.tag,
+.tests-failed,
+.tests-skipped {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tag:hover {
+  text-decoration: underline;
+}
+
+.tests-passed {
+  color: var(--ink-quiet);
+  font-size: 13px;
+}
+
+.tests-failed {
+  background: var(--red-mid);
+  color: var(--red-ink);
+}
+
+.tests-skipped {
+  background: var(--amber-pale);
+  color: var(--amber-ink);
+}
+
+.show-older {
+  margin-top: 20px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .change-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto 36px;
+    gap: 6px 12px;
+    padding: 12px 10px 12px 16px;
+  }
+
+  .change-row > * {
+    grid-row: 1;
+  }
+
+  .change-row > .change-row-tests {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Only what needs attention fits here */
+  .change-row-lines,
+  .tests-passed {
+    display: none;
+  }
+
+  .change-row .icon-button {
+    width: 36px;
+  }
+}
