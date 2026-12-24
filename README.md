@@ -1,10 +1,12 @@
-<img src="client/src/assets/logo.svg" width="48" height="48" alt="">
+<img src="frontend/src/assets/logo.svg" width="48" height="48" alt="">
 
 # WhatChanged
 
 **Something broke. Which recent change most likely caused it?**
 
 WhatChanged keeps every deploy and config change in one place. When an incident opens, it ranks the recent changes most likely to have caused it, and says why. The ranking uses fixed rules, not AI, so anyone can check a score by hand.
+
+Built with the **MERN stack**: MongoDB, Express, React and Node.js.
 
 ![Opening an incident, checking the top suspect and resolving it](docs/screenshots/demo.gif)
 
@@ -92,8 +94,8 @@ The points are sensible guesses, not measured. The dashboard shows how often the
 
 ```mermaid
 flowchart LR
-  B[React client] -->|/api, JSON| R[Routes]
-  subgraph Express server
+  B[React frontend] -->|/api, JSON| R[Routes]
+  subgraph Express backend
     R --> S[Services: the rules]
     S --> K[Suspect score]
   end
@@ -101,17 +103,17 @@ flowchart LR
 ```
 
 ```
-client/src/
+frontend/src/
   api/          every request goes through here
   components/   one component per file
   pages/        one file per page
   mock/         sample data, for working without a server
-server/src/
+backend/src/
   routes/       read the request, call a service, send the reply
   services/     the rules (suspects.js has the score)
   models/       what is saved in MongoDB
   middleware/   sign-in check, sign-in limit, errors
-server/seed/    demo data
+backend/seed/   demo data
 docs/api.md     every request and response
 ```
 
@@ -138,10 +140,10 @@ git clone https://github.com/suresh4330/Friga-Assignment.git
 cd Friga-Assignment
 ```
 
-**2. Set up the server**
+**2. Set up the backend**
 
 ```
-cd server
+cd backend
 npm ci
 cp .env.example .env
 ```
@@ -152,17 +154,17 @@ Open `.env` and fill in `JWT_SECRET`. This makes one:
 node -e "console.log(crypto.randomBytes(32).toString('hex'))"
 ```
 
-**3. Add the demo data and start the server**
+**3. Add the demo data and start the backend**
 
 ```
 npm run seed
 npm start
 ```
 
-**4. Start the client**, in a second terminal, from the `Friga-Assignment` folder
+**4. Start the frontend**, in a second terminal, from the `Friga-Assignment` folder
 
 ```
-cd client
+cd frontend
 npm ci
 npm run dev
 ```
@@ -175,13 +177,13 @@ Open http://localhost:5173 and sign in. Everyone's password is `sample-login`:
 | `liam@example.com` | Can't change that incident or Room Search. See the refusals. |
 | `nora@example.com` | The admin |
 
-The demo data is a made-up hotel booking company: 7 people, 10 services, 25 changes, 3 unresolved incidents and 12 resolved ones. In it, the average time to fix is 1 h 24 min, and the top suspect was right 7 of 12 times. To start again, run `npm run seed -- --reset` in `server`, which deletes everything in that database first.
+The demo data is a made-up hotel booking company: 7 people, 10 services, 25 changes, 3 unresolved incidents and 12 resolved ones. In it, the average time to fix is 1 h 24 min, and the top suspect was right 7 of 12 times. To start again, run `npm run seed -- --reset` in `backend`, which deletes everything in that database first.
 
-**Only want a quick look?** `npm run dev:mock` in `client` runs the whole app on sample data, without a server or database.
+**Only want a quick look?** `npm run dev:mock` in `frontend` runs the whole app on sample data, without a server or database.
 
 ## Tests
 
-Run `npm test` in `server`, and again in `client`. The server tests cover the scoring example and its exact time limits, dependency loops, every access rule, and two people acting at the same moment.
+Run `npm test` in `backend`, and again in `frontend`. The backend tests cover the scoring example and its exact time limits, dependency loops, every access rule, and two people acting at the same moment.
 
 ## How Code0 was used
 
@@ -216,6 +218,6 @@ Frigga's own products work on the same problem at a much bigger scale. [Shankh](
 ## Help received
 
 - A friend helped plan the project and set up the tools.
-- **Claude** (an AI assistant) made the screen design, the React client, and the server after its first setup, including its tests and demo data. It also drafted this README.
+- **Claude** (an AI assistant) made the screen design, the React frontend, and the backend after its first setup, including its tests and demo data. It also drafted this README.
 - **GPT** reviewed the plan and the code. Its findings were checked one by one before anything was changed.
-- The font is Geist, under the SIL Open Font License (`client/src/assets/fonts/geist-license.txt`).
+- The font is Geist, under the SIL Open Font License (`frontend/src/assets/fonts/geist-license.txt`).
