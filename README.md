@@ -215,9 +215,4 @@ Run `npm test` in `backend`, and again in `frontend`. The backend tests cover th
 
 Frigga's own products work on the same problem at a much bigger scale. [Shankh](https://frigga.cloud/product/shankh) brings the right people together for an incident and attaches the last few deploys. [Vörr](https://frigga.cloud/vor) uses AI to answer why something broke, from code, deploys and monitoring. WhatChanged explores one small step: putting recent changes in order with fixed rules, so the reason for each score can be checked by hand.
 
-## Help received
 
-- A friend helped plan the project and set up the tools.
-- **Claude** (an AI assistant) made the screen design, the React frontend, and the backend after its first setup, including its tests and demo data. It also drafted this README.
-- **GPT** reviewed the plan and the code. Its findings were checked one by one before anything was changed.
-- The font is Geist, under the SIL Open Font License (`frontend/src/assets/fonts/geist-license.txt`).
